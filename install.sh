@@ -41,13 +41,14 @@ case $ID in
         echo "Backup completed at $HOME/.dotfiles-backup"
 
         github_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+        cp -r "$github_dir/.zshrc" "$HOME"
+        cp -r "$github_dir/.my_zsh_functions" "$HOME"
         for entry in "$github_dir"/*; do
             name="$(basename "$entry")"
-            if [ "$name" = ".zshrc" ] || [ "$name" = ".my_zsh_functions" ]; then
-                cp -r "$entry" "$HOME"
-            else
-                cp -r "$entry" "$HOME/.config/"
+            if [ "$name" = "install.sh" ]; then
+                continue
             fi
+            cp -r "$entry" "$HOME/.config/"
         done
 
         chmod +x "$HOME/.config/waybar/custom_modules/media/"*
@@ -82,11 +83,11 @@ case $ID in
         echo "Backup completed at $HOME/.dotfiles-backup"
 
         github_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+        cp -r "$github_dir/.zshrc" "$HOME"
+        cp -r "$github_dir/.my_zsh_functions" "$HOME"
         for entry in "$github_dir"/*; do
             name="$(basename "$entry")"
-            if [ "$name" = ".zshrc" ] || [ "$name" = ".my_zsh_functions" ]; then
-                cp -r "$entry" "$HOME"
-            elif [ "$name" = "hypr" ] || [ "$name" = "waybar" ] || [ "$name" = "wofi" ]; then
+            if [ "$name" = "hypr" ] || [ "$name" = "waybar" ] || [ "$name" = "wofi" ] || [ "$name" = "install.sh" ]; then
                 continue
             else
                 cp -r "$entry" "$HOME/.config/"
