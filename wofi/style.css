@@ -1,0 +1,105 @@
+/* ============================================================================
+ * TOKYO NIGHT PREMIUM — WOFI STYLE
+ * Matching Waybar configuration.
+ * ============================================================================ */
+
+/* ===== COLOR PALETTE — TOKYO NIGHT STORM ===== */
+@define-color bg rgba(26, 27, 38, 0.88);
+@define-color bg_dark rgba(16, 16, 24, 0.97);
+@define-color bg_alt rgba(36, 40, 59, 0.55);
+@define-color bg_hover rgba(255, 255, 255, 0.04);
+@define-color border rgba(122, 162, 247, 0.15);
+@define-color fg #c0caf5;
+@define-color fg_dim rgba(192, 202, 245, 0.7);
+@define-color blue #7aa2f7;
+@define-color purple #bb9af7;
+@define-color cyan #7dcfff;
+@define-color green #9ece6a;
+@define-color red #f7768e;
+@define-color yellow #e0af68;
+@define-color orange #ff9e64;
+
+* {
+  font-family: "JetBrainsMono NFP", "JetBrains Mono Nerd Font", "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: @fg;
+}
+
+window {
+  margin: 0px;
+  border: 1px solid @border;
+  background: linear-gradient(180deg, @bg 0%, @bg_dark 100%);
+  border-radius: 16px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+#input {
+  margin: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgba(122, 162, 247, 0.18);
+  border-radius: 10px;
+  background: rgba(122, 162, 247, 0.08);
+  color: @blue;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+#input:focus {
+  border-color: @blue;
+  background: rgba(122, 162, 247, 0.15);
+  box-shadow: 0 0 12px rgba(122, 162, 247, 0.2);
+}
+
+#inner-box {
+  margin: 5px;
+  border: none;
+  background-color: transparent;
+}
+
+#outer-box {
+  margin: 5px;
+  border: none;
+  background-color: transparent;
+}
+
+#scroll {
+  margin: 0px;
+  border: none;
+}
+
+#scroll {
+  margin: 0px;
+  border: none;
+}
+
+#text {
+  margin: 5px;
+  border: none;
+  color: @fg;
+}
+
+#entry {
+  margin: 2px 5px;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  background-color: transparent;
+  transition: all 0.2s ease;
+}
+
+#entry:selected {
+  background-color: @blue;
+  color: @bg_dark;
+  font-weight: 900;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+#entry:selected #text {
+  color: @bg_dark;
+}
+
+#img {
+  margin-right: 12px;
+  background-color: transparent;
+}
